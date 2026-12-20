@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Financial Score · Bear Olive</title><meta name="description" content="Twenty questions, four minutes. Your score out of 100, your financial archetype and your three moves.">
+<meta name="robots" content="noindex"><link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14201A;--sub:#5E6B63;--ol:#2F4A3D;--cl:#D9784A;--clay:#E2725B;--lin:#F4F1EA;--riv:#1F4650;--ember:#F2A894}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--lin);letter-spacing:-.01em}
+.acc{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;max-width:1100px;margin:0 auto}
+header a{color:var(--ink);text-decoration:none}.brand{font-family:Newsreader,Georgia,serif;font-size:24px}
+.wrap{max-width:640px;margin:0 auto;padding:8px 20px 60px}
+.card{background:#fff;border-radius:28px;padding:32px;box-shadow:0 30px 60px -40px rgba(20,32,26,.35);display:flex;flex-direction:column;gap:16px}
+.kick{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--cl);text-transform:uppercase}
+h1{margin:0;font-size:40px;line-height:1.05;letter-spacing:-.035em;font-weight:600}h2{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:600}
+p{margin:0;font-size:16.5px;line-height:1.55;color:var(--sub)}
+.bar{height:6px;border-radius:99px;background:#EEE8DC}.bar>i{display:block;height:100%;border-radius:99px;background:var(--cl);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--sub);letter-spacing:.04em}
+.opt{display:block;width:100%;text-align:left;padding:15px 16px;border-radius:14px;border:1.5px solid #E4DED2;background:#fff;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--cl)}.opt.on{border-color:var(--cl);background:#FDF1EC;font-weight:600}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:16px 22px;border-radius:14px;border:0;background:var(--clay);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.ol{background:var(--ol)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid #DDD6C8}.btn:disabled{opacity:.4;cursor:default}
+input{width:100%;padding:15px 16px;border-radius:14px;border:1.5px solid #E4DED2;font:inherit;font-size:16px}
+.nav{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--sub)}.nav button{background:none;border:0;font:inherit;color:var(--sub);cursor:pointer;padding:8px 0}
+.small{font-size:12.5px;color:var(--sub);line-height:1.5}
+.big{font-family:Newsreader,Georgia,serif;font-size:84px;line-height:1;color:var(--ol)}.big small{font-size:26px;color:#8A948E}
+.arch{display:flex;gap:14px;align-items:center;padding:14px;border-radius:18px;background:var(--lin)}.arch img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.row{display:grid;grid-template-columns:90px 44px 1fr 92px;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--lin)}
+.pill{justify-self:end;padding:4px 10px;border-radius:99px;color:#fff;font-size:12px;font-weight:700}
+.track{height:8px;border-radius:99px;background:#E4DED2}.track>i{display:block;height:100%;border-radius:99px}
+.dark{background:var(--riv);color:#fff}.dark p{color:#C9DCDC}
+.moves{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.move{border-radius:20px;padding:22px;background:#fff;display:flex;flex-direction:column;gap:10px}.move .btn{margin-top:auto}
+.report{max-width:960px}.hero2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+@media(max-width:720px){.hero2{grid-template-columns:1fr}.row{grid-template-columns:70px 36px 1fr;}.row .line{grid-column:1/-1}.big{font-size:64px}h1{font-size:32px}}
+.blur{filter:blur(6px);opacity:.6}
+</style></head><body>
+<header><a class="brand" href="/">Bear Olive</a><a href="/financial-score/" class="small">About the score</a></header>
+<main id="m" class="wrap"></main>
+<script>
+const D={"words": ["Profit", "Tax", "Pay", "Home", "Wealth", "Life"], "q": {"Profit": [["How do you know if last month was profitable?", ["I don’t, really", "The bank balance", "My accountant tells me, months later", "I see it within days"]], ["What’s your net profit margin?", ["I don’t know", "Under 5%", "5 to 15%", "Over 15%"]], ["When did you last raise your prices?", ["Never", "More than two years ago", "In the last two years", "In the last 12 months"]]], "Tax": [["How current are your books?", ["Months behind", "A few weeks behind", "Up to date each month", "Up to date each week"]], ["How does tax time feel?", ["A surprise bill", "A rush", "Planned once a year", "Planned every quarter"]], ["Do you plan your tax before 30 June?", ["No", "Sometimes", "Yes, with my accountant", "Yes, and we act on it"]]], "Pay": [["How do you pay yourself?", ["Whatever’s left, if anything", "Drawings when I can", "A regular salary", "Salary, dividends and super, on a plan"]], ["Is there cash in the company you don’t know what to do with?", ["Yes, a lot", "Some", "A little", "No, it’s all working"]], ["Do you use your full super contributions each year?", ["I don’t know", "No", "Some years", "Every year"]]], "Home": [["Where do you live?", ["Renting, no plan to buy", "Renting and saving", "I own, with a big loan", "I own, loan on track"]], ["Do you know what you could borrow today?", ["No idea", "A rough idea", "I’m pre-approved", "I don’t need to"]], ["How sure are you about your next property move?", ["Not at all", "A little", "Fairly", "Very"]]], "Wealth": [["Do you own anything outside the business?", ["Nothing", "Some super, that’s all", "One asset", "Several, on a plan"]], ["If the business stopped tomorrow, how long could you live as you do now?", ["Weeks", "Months", "About a year", "Years"]], ["Do you have a written wealth plan?", ["No", "It’s in my head", "On paper", "On paper, reviewed every year"]]], "Life": [["How many hours a week do you give the business?", ["60 or more", "45 to 60", "30 to 45", "Under 30"]], ["Could the business run four weeks without you?", ["No", "With pain", "Mostly", "Yes"]], ["Would your family know what to do if you stopped?", ["No idea", "Somewhat", "Mostly", "Yes, it’s written down"]]]}, "route": [["What’s your annual revenue?", ["Under $500k", "$500k to $1M", "$1M to $5M", "$5M or more"]], ["Do you build, test or improve new products or processes?", ["Yes", "No", "Not sure"]]], "tiers": [["Stuck", "#C8553D"], ["Starting", "#E0A040"], ["Moving", "#7FB8A6"], ["Flowing", "#2F6B5E"]], "tierline": {"Profit": ["Losing money, or not sure", "Profitable some months", "Profitable, and you know your margin", "Strong margin, decided every month"], "Tax": ["Books behind, tax a surprise", "Lodged on time, at the last minute", "Books current, tax planned once a year", "Tax planned every quarter"], "Pay": ["You take what’s left", "A salary, no plan for the rest", "Salary and dividends, a rough plan", "Salary, dividends and super, on a plan"], "Home": ["Renting, no plan to buy", "Saving, path unclear", "Pre-approved, or own with a big loan", "Own your home, loan on track"], "Wealth": ["Nothing outside the business", "Some super, untouched", "Super used, a first asset outside", "Assets growing outside, on a plan"], "Life": ["The business runs your life", "Some time back, no rhythm", "A rhythm most weeks", "Time, family and purpose in place"]}, "animal": {"Profit": {"name": "Horse", "photo": "/img/ed3da42eed8d292fcf87f75b4e78ec23.jpg", "pos": "55% 60%", "insight": "Powerful and fast, you cover ground before anyone else.", "gift": "Drive and momentum", "trap": "Running hard without reins, so the profit falls behind", "move": "Take the reins: one profit decision a month", "learn": "Money in Motion · Strengthen", "help": "Profit · private beta with Bear", "helpurl": "https://www.miraclemint.com.au/profit/"}, "Tax": {"name": "Honeybee", "photo": "/img/25273580c05a80040da7c3b17bb725fc.jpg", "pos": "60% 50%", "insight": "You never stop working, and you do every job in the hive.", "gift": "Industry and devotion", "trap": "Busy mistaken for progress: books and tax always behind", "move": "Order the hive: books current, tax planned", "learn": "Money in Motion · Source", "help": "Accounting · a call with Asad", "helpurl": "https://www.miraclemint.com.au/accounting/"}, "Pay": {"name": "Beaver", "photo": "/img/3616a5aa0bcdafe1dba594e3e6c7ec38.jpg", "pos": "40% 75%", "insight": "You’ve built something strong. The dam holds everything back.", "gift": "Building and keeping safe", "trap": "The water never flows to where it’s needed: to you", "move": "Open the gate: pay yourself on a plan", "learn": "Money in Motion · Release", "help": "Wealth · Blueprint with Bear", "helpurl": "https://www.miraclemint.com.au/wealth/"}, "Home": {"name": "Sea Turtle", "photo": "/img/93f4a721184081315bd6e0bfc0f53e14.jpg", "pos": "45% 50%", "insight": "You’re on the long swim home, patient and steady.", "gift": "Patience and homecoming", "trap": "Waiting too long for the perfect moment", "move": "Find the path home: know your number", "learn": "Money in Motion · Plant", "help": "Finance · how close are you?", "helpurl": "https://www.miraclemint.com.au/finance/"}, "Wealth": {"name": "Owl", "photo": "/img/0386aad60d13adb44ab9cb0f035dd013.jpg", "pos": "50% 30%", "insight": "You see far, and you think in seasons, not days.", "gift": "Foresight and the long view", "trap": "Watching the opportunity instead of planting it", "move": "Plant outside the business: super, then property", "learn": "Money in Motion · Plant", "help": "Wealth · SMSF and Blueprint", "helpurl": "https://www.miraclemint.com.au/wealth/"}, "Life": {"name": "Elephant", "photo": "/img/87971c504f5633dfdfa6b0616aebb028.jpg", "pos": "50% 45%", "insight": "You lead the herd, and you remember everything.", "gift": "Legacy and family", "trap": "Carrying the whole herd alone", "move": "Redesign the life around the money", "learn": "Money in Motion · Roots", "help": "Castle on the Hill · a retreat with Bear", "helpurl": "https://www.miraclemint.com.au/"}}, "mim": "/money-in-motion/", "rd": "https://www.miraclemint.com.au/eligibility/", "webhook": ""};
+const W=D.words, m=document.getElementById('m');
+const QS=[];W.forEach(w=>D.q[w].forEach((q,i)=>QS.push({w,i,q:q[0],o:q[1]})));
+const S=JSON.parse(localStorage.getItem('fs')||'null')||{step:'start',name:'',a:{},r:{},email:'',mobile:''};
+const save=()=>{try{localStorage.setItem('fs',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function scores(){const o={};W.forEach(w=>{let t=0;D.q[w].forEach((_,i)=>t+=(S.a[w+i]??0));o[w]=Math.round(t/9*100)});return o}
+const tier=v=>v<=25?0:v<=50?1:v<=75?2:3;
+function lowest(sc){let lo=W[0];W.forEach(w=>{if(sc[w]<sc[lo])lo=w});return lo} // ties: first (leftmost) word wins
+function radar(sc,size){const c=size/2,r=size*.34,n=W.length,pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[c+Math.cos(a)*r*v,c+Math.sin(a)*r*v]};
+ let g='';[.25,.5,.75,1].forEach(k=>{g+='<polygon points="'+W.map((_,i)=>pt(i,k).join(',')).join(' ')+'" fill="none" stroke="#E4DED2"/>'});
+ W.forEach((_,i)=>{const p=pt(i,1);g+='<line x1="'+c+'" y1="'+c+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#E4DED2"/>'});
+ const poly=W.map((w,i)=>pt(i,Math.max(.04,sc[w]/100)).join(',')).join(' ');
+ g+='<polygon points="'+poly+'" fill="rgba(217,120,74,.18)" stroke="#D9784A" stroke-width="2.5"/>';
+ W.forEach((w,i)=>{const p=pt(i,Math.max(.04,sc[w]/100));g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#D9784A"/>';const l=pt(i,1.24);
+  g+='<text x="'+l[0]+'" y="'+l[1]+'" text-anchor="middle" font-size="'+(size/22)+'" font-weight="700" fill="#14201A">'+w+'</text><text x="'+l[0]+'" y="'+(l[1]+size/20)+'" text-anchor="middle" font-size="'+(size/26)+'" fill="#8A948E">'+sc[w]+'</text>'});
+ return '<svg viewBox="0 0 '+size+' '+size+'" width="100%" style="max-width:'+size+'px;display:block;margin:0 auto;overflow:visible">'+g+'</svg>'}
+function go(step){S.step=step;save();render();window.scrollTo(0,0)}
+function render(){
+ const s=S.step;
+ if(s==='start'){m.innerHTML=`<div class="card"><span class="kick">Your Financial Score</span><h1>Before you set your 2027 goals, <span class="acc" style="color:var(--cl)">know where you stand.</span></h1>
+ <p>Twenty plain questions. No documents, no numbers to look up. About four minutes.</p><label class="small" for="n">What should we call you?</label><input id="n" placeholder="First name" value="${esc(S.name)}" autocomplete="given-name">
+ <button class="btn" id="b">Start</button><span class="small">Answer honestly: nobody sees this but you. General information only, not financial advice.</span></div>`;
+ const n=document.getElementById('n');document.getElementById('b').onclick=()=>{S.name=n.value.trim();go(0)};n.onkeydown=e=>{if(e.key==='Enter')document.getElementById('b').click()};return}
+ if(typeof s==='number'){const total=QS.length+D.route.length;
+  if(s<QS.length){const q=QS[s],key=q.w+q.i,cur=S.a[key];
+   m.innerHTML=`<div class="card"><div class="meta"><span>${q.w.toUpperCase()} · ${s+1} OF ${total}</span><span>${W.indexOf(q.w)+1} / 6</span></div><div class="bar"><i style="width:${(s+1)/total*100}%"></i></div>
+   <h2>${esc(q.q)}</h2>${q.o.map((o,i)=>`<button class="opt ${cur===i?'on':''}" data-i="${i}">${esc(o)}</button>`).join('')}
+   <div class="nav"><button id="bk">← Back</button><span class="small">Tap an answer to continue</span></div></div>`;
+   m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.a[key]=+b.dataset.i;setTimeout(()=>go(s+1),160);b.classList.add('on')});
+  }else{const j=s-QS.length,q=D.route[j],cur=S.r[j];
+   m.innerHTML=`<div class="card"><div class="meta"><span>LAST TWO · ${s+1} OF ${total}</span><span>Nearly there</span></div><div class="bar"><i style="width:${(s+1)/total*100}%"></i></div>
+   <h2>${esc(q[0])}</h2>${q[1].map((o,i)=>`<button class="opt ${cur===i?'on':''}" data-i="${i}">${esc(o)}</button>`).join('')}
+   <span class="small">Not scored. It helps us point you to the right next step.</span><div class="nav"><button id="bk">← Back</button><span></span></div></div>`;
+   m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.r[j]=+b.dataset.i;setTimeout(()=>go(s+1<total?s+1:'gate'),160);b.classList.add('on')});}
+  document.getElementById('bk').onclick=()=>go(s===0?'start':s-1);return}
+ const sc=scores(),lo=lowest(sc),an=D.animal[lo],t=tier(sc[lo]),avg=Math.round(W.reduce((a,w)=>a+sc[w],0)/W.length);
+ if(s==='gate'){m.innerHTML=`<div class="card"><span class="kick">Your score is ready</span><h2>Where should we send your full report${S.name?', '+esc(S.name):''}?</h2>
+  <div class="blur">${radar(sc,300)}</div><input id="e" type="email" placeholder="Email" value="${esc(S.email)}" autocomplete="email"><input id="p" type="tel" placeholder="Mobile (optional)" value="${esc(S.mobile)}" autocomplete="tel">
+  <label class="small" style="display:flex;gap:10px;align-items:flex-start"><input id="c" type="checkbox" style="width:auto;margin-top:2px" checked> Send me my report and a few notes that fit my score. Unsubscribe any time.</label>
+  <button class="btn" id="b">Show my score</button><div class="nav"><button id="bk">← Back</button><span></span></div></div>`;
+  document.getElementById('bk').onclick=()=>go(QS.length+D.route.length-1);
+  document.getElementById('b').onclick=()=>{const e=document.getElementById('e').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){document.getElementById('e').style.borderColor='#C8553D';return}
+   S.email=e;S.mobile=document.getElementById('p').value.trim();S.consent=document.getElementById('c').checked;
+   const lead={name:S.name,email:S.email,phone:S.mobile,consent:S.consent,score:avg,scores:sc,archetype:an.name,stage:D.tiers[t][0],lowest:lo,
+    revenue:D.route[0][1][S.r[0]]??'',rd:D.route[1][1][S.r[1]]??'',tags:['financial-score','fs-'+an.name.toLowerCase().replace(/\s+/g,'-'),'fs-'+D.tiers[t][0].toLowerCase()],at:new Date().toISOString()};
+   if(D.webhook)fetch(D.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead)}).catch(()=>{});
+   go('reveal')};return}
+ const rdflag=S.r[1]===0;
+ if(s==='reveal'){m.innerHTML=`<div class="card"><span class="kick">${S.name?esc(S.name)+', your':'Your'} financial score</span><div class="big">${avg}<small>/100</small></div>
+  ${radar(sc,320)}<div class="arch"><img src="${an.photo}" alt="" style="object-position:${an.pos}"><span><span class="small" style="font-weight:700;letter-spacing:.1em">YOUR ARCHETYPE</span><br>
+  <strong class="acc" style="font-size:26px">The ${an.name}</strong><br><span class="small">${esc(an.insight)}</span></span></div><button class="btn ol" id="b">See my full report</button></div>`;
+  document.getElementById('b').onclick=()=>go('report');return}
+ if(s==='report'){m.className='wrap report';
+  m.innerHTML=`<div class="card"><div class="hero2"><div style="display:flex;flex-direction:column;gap:14px"><span class="kick">Your report${S.name?' · '+esc(S.name):''} · ${new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})}</span>
+   <h1>${D.tiers[t][0]==='Flowing'?'Your money is moving.':'Your business works. <span class="acc" style="color:var(--cl)">Here’s where the money is held back.</span>'}</h1><div class="big">${avg}<small>/100</small></div></div><div>${radar(sc,380)}</div></div></div>
+  <div class="card dark" style="margin-top:16px"><div class="hero2"><img src="${an.photo}" alt="${an.name}" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:${an.pos};border-radius:22px">
+   <div style="display:flex;flex-direction:column;gap:14px"><span class="kick" style="color:var(--ember)">Your financial archetype</span><h1 style="color:#fff">The ${an.name}. <span class="acc" style="color:var(--ember)">${D.tiers[t][0]} stage.</span></h1>
+   <p>${esc(an.insight)}</p><p><strong style="color:#fff">Your gift:</strong> ${esc(an.gift)}</p><p><strong style="color:#fff">Your trap:</strong> ${esc(an.trap)}</p>
+   <span class="small" style="color:#C9DCDC">Stages: stuck → starting → moving → flowing. Take the score again in 90 days.</span></div></div></div>
+  <div class="card" style="margin-top:16px"><span class="kick">Your six words</span>${W.map(w=>{const k=tier(sc[w]);return `<div class="row" style="${w===lo?'box-shadow:0 0 0 2px var(--cl)':''}"><strong class="acc" style="font-size:22px">${w}</strong><strong>${sc[w]}</strong>
+   <span class="line"><span class="track" style="display:block"><i style="width:${Math.max(3,sc[w])}%;background:${D.tiers[k][1]}"></i></span><span class="small">${esc(D.tierline[w][k])}</span></span><span class="pill" style="background:${D.tiers[k][1]}">${D.tiers[k][0]}</span></div>`}).join('')}
+   <p>Your lowest word, <strong>${lo}</strong>, is where the most is held back. That’s where your moves start.</p></div>
+  <div class="card" style="margin-top:16px;background:#E3EBE5"><span class="kick">Your three moves</span><div class="moves">
+   <div class="move"><span class="kick">1 · Do this week</span><strong style="font-size:19px">${esc(an.move)}</strong></div>
+   <div class="move"><span class="kick">2 · Learn</span><strong style="font-size:19px">${esc(an.learn)}</strong><a class="btn ghost" href="${D.mim}">See Money in Motion</a></div>
+   <div class="move" style="background:var(--ol);color:#fff"><span class="kick" style="color:var(--ember)">3 · Get help</span><strong style="font-size:19px">${esc(an.help)}</strong><a class="btn" href="${an.helpurl}">See how we help</a></div>
+   ${rdflag?`<div class="move" style="border:2px dashed var(--cl)"><span class="kick">Also: R&amp;D</span><strong style="font-size:19px">You build or improve things. You may be owed R&amp;D cash back.</strong><a class="btn ghost" href="${D.rd}">Check my R&amp;D eligibility</a></div>`:''}</div></div>
+  <div class="card" style="margin-top:16px"><h2>Come back in 90 days. <span class="acc" style="color:var(--cl)">See which words moved.</span></h2>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ol" onclick="window.print()">Save as PDF</button><button class="btn ghost" id="again">Take it again</button></div>
+   <span class="small">General information only. Your score and report don’t take your personal objectives, financial situation or needs into account. Speak to a licensed adviser before acting on them.</span></div>`;
+  document.getElementById('again').onclick=()=>{S.a={};S.r={};m.className='wrap';go('start')};return}
+ S.step='start';render()}
+render();
+</script></body></html>
