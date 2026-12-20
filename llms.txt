@@ -1,0 +1,12 @@
+# Bear Olive
+
+> Bear Olive (Bertrand De Oliveira), the financial architect: founder of MiracleMint, helped build a fintech to a $350M IPO and scale a $2B lending book. Helps business owners turn what the business makes into wealth that lasts. Based between Australia and France.
+
+## Key pages
+
+- [Home](https://bear-olive-miracle-mint.vercel.app/)
+- [The Financial Score: a free 2-minute check of profit, tax, pay, home, wealth and life](https://bear-olive-miracle-mint.vercel.app/financial-score/)
+- [Money in Motion: the 12-week program](https://bear-olive-miracle-mint.vercel.app/money-in-motion/)
+- [Ultra Abundance, the book](https://bear-olive-miracle-mint.vercel.app/book/)
+- [Bear’s story](https://bear-olive-miracle-mint.vercel.app/story/)
+- [Keynotes](https://bear-olive-miracle-mint.vercel.app/speaking/)
