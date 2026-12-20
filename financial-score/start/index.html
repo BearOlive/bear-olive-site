@@ -83,7 +83,7 @@ function render(){
    S.email=e;S.mobile=document.getElementById('p').value.trim();S.consent=document.getElementById('c').checked;
    const lead={name:S.name,email:S.email,phone:S.mobile,consent:S.consent,score:avg,scores:sc,archetype:an.name,stage:D.tiers[t][0],lowest:lo,
     revenue:D.route[0][1][S.r[0]]??'',rd:D.route[1][1][S.r[1]]??'',tags:['financial-score','fs-'+an.name.toLowerCase().replace(/\s+/g,'-'),'fs-'+D.tiers[t][0].toLowerCase()],at:new Date().toISOString()};
-   if(D.webhook)fetch(D.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead)}).catch(()=>{});
+   lead.k='mm-fs-2027';lead.page=location.href;if(D.webhook){const body=JSON.stringify(lead);try{if(!(navigator.sendBeacon&&navigator.sendBeacon(D.webhook,new Blob([body],{type:'text/plain'}))))fetch(D.webhook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body}).catch(()=>{})}catch(e){}}
    go('reveal')};return}
  const rdflag=S.r[1]===0;
  if(s==='reveal'){m.innerHTML=`<div class="card"><span class="kick">${S.name?esc(S.name)+', your':'Your'} financial score</span><div class="big">${avg}<small>/100</small></div>
