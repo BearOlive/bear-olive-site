@@ -1,5 +1,5 @@
-# bear-olive-site
+# Bear Olive website 1.0, review version
 
-Built from the MiracleMint Claude Design canvas by /home/claude/web/build.py.
-Static site: plain HTML pages, a small runtime (runtime.js) and a phone layer (mobile.css/js).
-Pushing to main deploys on Vercel.
+Branch v1. The current site stays on main.
+
+Forms do not send yet.
