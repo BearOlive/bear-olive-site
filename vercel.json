@@ -19,7 +19,17 @@
       "permanent": false
     },
     {
+      "source": "/book/",
+      "destination": "/contact/",
+      "permanent": false
+    },
+    {
       "source": "/story",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/story/",
       "destination": "/",
       "permanent": false
     },
@@ -29,7 +39,17 @@
       "permanent": false
     },
     {
+      "source": "/financial-score/report/",
+      "destination": "/financial-score/",
+      "permanent": false
+    },
+    {
       "source": "/financial-score/start",
+      "destination": "/financial-score/",
+      "permanent": false
+    },
+    {
+      "source": "/financial-score/start/",
       "destination": "/financial-score/",
       "permanent": false
     },
@@ -39,7 +59,17 @@
       "permanent": false
     },
     {
+      "source": "/money-in-motion/:path*/",
+      "destination": "/money-motion/",
+      "permanent": false
+    },
+    {
       "source": "/speaking/speaker-kit",
+      "destination": "/speaking/",
+      "permanent": false
+    },
+    {
+      "source": "/speaking/speaker-kit/",
       "destination": "/speaking/",
       "permanent": false
     },
@@ -49,7 +79,17 @@
       "permanent": false
     },
     {
+      "source": "/work-with-me/architect-plan/",
+      "destination": "/legacy-blueprint/",
+      "permanent": false
+    },
+    {
       "source": "/work-with-me/intensive",
+      "destination": "/work-with-me/",
+      "permanent": false
+    },
+    {
+      "source": "/work-with-me/intensive/",
       "destination": "/work-with-me/",
       "permanent": false
     }
