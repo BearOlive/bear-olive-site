@@ -55,12 +55,12 @@
     },
     {
       "source": "/money-in-motion/:path*",
-      "destination": "/money-motion/",
+      "destination": "/courses/",
       "permanent": false
     },
     {
       "source": "/money-in-motion/:path*/",
-      "destination": "/money-motion/",
+      "destination": "/courses/",
       "permanent": false
     },
     {
@@ -91,6 +91,26 @@
     {
       "source": "/work-with-me/intensive/",
       "destination": "/work-with-me/",
+      "permanent": false
+    },
+    {
+      "source": "/money-motion",
+      "destination": "/courses/",
+      "permanent": false
+    },
+    {
+      "source": "/money-motion/",
+      "destination": "/courses/",
+      "permanent": false
+    },
+    {
+      "source": "/fr/money-motion",
+      "destination": "/fr/courses/",
+      "permanent": false
+    },
+    {
+      "source": "/fr/money-motion/",
+      "destination": "/fr/courses/",
       "permanent": false
     }
   ]
