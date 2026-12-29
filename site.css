@@ -26,3 +26,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 
 @media(max-width:760px){#mnu .mr{padding:18px 0!important;gap:4px!important}}
 @media(max-width:760px){#mnu.bo .pn{padding-inline:22px!important}#mnu.bo a.mr{padding:18px 0!important}#mnu.bo .pn img{position:static!important;height:120px!important}}
+
+@media(max-width:760px){#app .bp{display:block!important;height:390px!important}#app .bp img{display:block!important;position:absolute!important;width:270px!important;left:50%!important;margin-left:-135px!important;bottom:0!important;height:auto!important}}
+
+#bar{position:fixed;top:12px;left:50%;transform:translate(-50%,-110px);z-index:45;width:min(1240px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;gap:8px;background:#fffffff5;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:999px;padding:8px 8px 8px 26px;box-shadow:0 10px 34px rgba(16,16,16,.18);transition:transform .35s cubic-bezier(.2,.8,.2,1);font:600 17px/24px Inter,system-ui,sans-serif;color:#101010}#bar.on{transform:translate(-50%,0)}
+#bar .lg{margin-right:auto;color:inherit;text-decoration:none;display:flex;align-items:center;gap:9px;font-size:20px}#bar .lg img{width:26px;filter:brightness(0)}#bar.bo{color:#1f3a30}#bar.bo .lg{font:400 28px/32px Newsreader,Georgia,serif;letter-spacing:-.01em}
+#bar .go{background:#101010;color:#fff;text-decoration:none;border-radius:99px;padding:12px 22px;white-space:nowrap}#bar.bo .go{background:#c4401f}#bar button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;display:inline-flex;gap:11px;align-items:center;padding:12px 18px;border-radius:99px}
+#askb{transition:transform .2s,opacity .25s}body:not(.dn) #askb{opacity:0;pointer-events:none}
+@media(max-width:760px){#bar{padding:6px 6px 6px 16px;font-size:15px;gap:2px}#bar .lg{font-size:16px;gap:6px}#bar .lg img{width:20px}#bar.bo .lg{font-size:23px}#bar .go{padding:10px 15px}#bar button{padding:10px 12px;gap:8px}}
+
+@media(max-width:760px){#mnu .pn{padding-inline:22px!important}#mnu a.mr{padding:16px 0!important}#mnu .pn img{display:block!important;position:static!important;height:120px!important}}
+
+@media(max-width:760px){#mnu.on .pn img{position:static!important}#mnu.on .mnu>div:nth-child(2){display:flex!important;flex-direction:column;gap:26px!important}#mnu.on .mnu>div:nth-child(2)>.pn{order:-1}#mnu.on .mnu>div:nth-child(2)>.pn img{height:84px!important}#bar.mm .lg img{display:none}}
