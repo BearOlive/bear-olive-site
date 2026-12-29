@@ -75,12 +75,12 @@
     },
     {
       "source": "/work-with-me/architect-plan",
-      "destination": "/legacy-blueprint/",
+      "destination": "/get-your-map/",
       "permanent": false
     },
     {
       "source": "/work-with-me/architect-plan/",
-      "destination": "/legacy-blueprint/",
+      "destination": "/get-your-map/",
       "permanent": false
     },
     {
@@ -111,6 +111,26 @@
     {
       "source": "/fr/money-motion/",
       "destination": "/fr/courses/",
+      "permanent": false
+    },
+    {
+      "source": "/legacy-blueprint",
+      "destination": "/get-your-map/",
+      "permanent": false
+    },
+    {
+      "source": "/legacy-blueprint/",
+      "destination": "/get-your-map/",
+      "permanent": false
+    },
+    {
+      "source": "/fr/legacy-blueprint",
+      "destination": "/fr/get-your-map/",
+      "permanent": false
+    },
+    {
+      "source": "/fr/legacy-blueprint/",
+      "destination": "/fr/get-your-map/",
       "permanent": false
     }
   ]
