@@ -1,13 +1,10 @@
-# Bear Olive website 1.0, review version
+# Bear Olive website, draft v2
 
-Branch v1. The current site stays on main.
+For review. Not live. The version before this one is on branch v1.
 
-Forms do not send yet.
+- Plain HTML and CSS. No framework and no build step.
+- `css/` holds the look, `img/` the pictures, `app.js` the small script behind the checks, the pricing switch, the tools and the question search.
+- Forms don't send yet. They say so when you press the button.
+- Every page is hidden from Google (noindex).
 
-## Two domains
-
-- www.bearolive.com.au is English, from the pages at the root.
-- www.bertrandoliveira.com is French, from the pages in `/fr`, shown without `/fr` in the address.
-- `middleware.js` does the routing. List every new French page in it.
-- The switch (`class="lng"`) and the `hreflang` links use the full domain, never a path. Each page holds the switch twice: in the HTML and in the encoded copy (`text/x-dc-src`) that runtime.js draws from.
-- To try it before the DNS is live, add `?site=fr` or `?site=en` to a preview address (`?site=off` to stop).
+Before it goes live: replace everything in [square brackets], connect the forms, and have the posts and guides checked.

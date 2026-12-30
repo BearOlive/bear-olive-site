@@ -14,13 +14,13 @@
   ],
   "redirects": [
     {
-      "source": "/book",
-      "destination": "/contact/",
+      "source": "/financial-score",
+      "destination": "/how-close-am-i/",
       "permanent": false
     },
     {
-      "source": "/book/",
-      "destination": "/contact/",
+      "source": "/financial-score/",
+      "destination": "/how-close-am-i/",
       "permanent": false
     },
     {
@@ -35,102 +35,22 @@
     },
     {
       "source": "/financial-score/report",
-      "destination": "/financial-score/",
+      "destination": "/how-close-am-i/",
       "permanent": false
     },
     {
       "source": "/financial-score/report/",
-      "destination": "/financial-score/",
+      "destination": "/how-close-am-i/",
       "permanent": false
     },
     {
       "source": "/financial-score/start",
-      "destination": "/financial-score/",
+      "destination": "/how-close-am-i/",
       "permanent": false
     },
     {
       "source": "/financial-score/start/",
-      "destination": "/financial-score/",
-      "permanent": false
-    },
-    {
-      "source": "/money-in-motion/:path*",
-      "destination": "/courses/",
-      "permanent": false
-    },
-    {
-      "source": "/money-in-motion/:path*/",
-      "destination": "/courses/",
-      "permanent": false
-    },
-    {
-      "source": "/speaking/speaker-kit",
-      "destination": "/speaking/",
-      "permanent": false
-    },
-    {
-      "source": "/speaking/speaker-kit/",
-      "destination": "/speaking/",
-      "permanent": false
-    },
-    {
-      "source": "/work-with-me/architect-plan",
-      "destination": "/get-your-map/",
-      "permanent": false
-    },
-    {
-      "source": "/work-with-me/architect-plan/",
-      "destination": "/get-your-map/",
-      "permanent": false
-    },
-    {
-      "source": "/work-with-me/intensive",
-      "destination": "/work-with-me/",
-      "permanent": false
-    },
-    {
-      "source": "/work-with-me/intensive/",
-      "destination": "/work-with-me/",
-      "permanent": false
-    },
-    {
-      "source": "/money-motion",
-      "destination": "/courses/",
-      "permanent": false
-    },
-    {
-      "source": "/money-motion/",
-      "destination": "/courses/",
-      "permanent": false
-    },
-    {
-      "source": "/fr/money-motion",
-      "destination": "/fr/courses/",
-      "permanent": false
-    },
-    {
-      "source": "/fr/money-motion/",
-      "destination": "/fr/courses/",
-      "permanent": false
-    },
-    {
-      "source": "/legacy-blueprint",
-      "destination": "/get-your-map/",
-      "permanent": false
-    },
-    {
-      "source": "/legacy-blueprint/",
-      "destination": "/get-your-map/",
-      "permanent": false
-    },
-    {
-      "source": "/fr/legacy-blueprint",
-      "destination": "/fr/get-your-map/",
-      "permanent": false
-    },
-    {
-      "source": "/fr/legacy-blueprint/",
-      "destination": "/fr/get-your-map/",
+      "destination": "/how-close-am-i/",
       "permanent": false
     }
   ]
